@@ -7,11 +7,11 @@ on:
       spreadsheet_id:
         description: "ID Google-таблицы"
         required: true
-        default: "1CeKTtfOtYiQgLUhiJIblgK8Qyx4NG59tnJmPaBukNzs"
+        default: "1-w9UxaOX6NPjROUnR9FeXZXftCyN3S8IsA_zBGiK8bI"
       work_rows:
         description: "Строки дат (30 дней = 4:33, 28 = 4:31, 31 = 4:34)"
         required: true
-        default: "4:33"
+        default: "4:34"
       apply:
         description: "Реально записать формулы? (false = сухой прогон)"
         required: true
@@ -43,7 +43,7 @@ jobs:
         env:
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ runner.temp }}/sa.json
           PYTHONIOENCODING: "utf-8"
-          SPREADSHEET_ID: ${{ github.event.inputs.spreadsheet_id || '1mz9HXyqfcXxq6BXWO_-rYrb7eZ4qLqjm15pWFbYJ4bg' }}
+          SPREADSHEET_ID: ${{ github.event.inputs.spreadsheet_id || '1-w9UxaOX6NPjROUnR9FeXZXftCyN3S8IsA_zBGiK8bI' }}
           WORK_ROWS: ${{ github.event.inputs.work_rows || '4:34' }}
           DO_APPLY: ${{ github.event.inputs.apply || 'false' }}
         run: |
